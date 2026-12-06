@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Страшные Сказки</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <a href="/">
+                <img src="/images/logo.png" alt="Страшные Сказки" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            </a>
+            <span class="logo-placeholder" style="display:none;">Страшные Сказки</span>
+        </div>
+
+        <nav class="header-nav">
+            <a href="/auth.html">Вход</a>
+            <span class="divider">|</span>
+            <a href="/cards">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Поиск
+            </a>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="/">Главная</a></li>
+                <li><a href="/cards">Карточки</a></li>
+                <li><a href="/rules.html">Правила</a></li>
+                <li><a href="/about.html">Об игре</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <h1 class="page-title">Личный кабинет</h1>
+
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchTab('login')">Вход</div>
+                    <div class="auth-tab" onclick="switchTab('register')">Регистрация</div>
+                </div>
+
+                <form id="loginForm" class="auth-form active" action="/api/login" method="POST">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="text" id="loginEmail" name="email" class="form-control" placeholder="admin@darktales.ru">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-submit">Войти</button>
+                </form>
+
+                <form id="registerForm" class="auth-form" action="/api/register" method="POST">
+                    <div class="form-group">
+                        <label for="regUsername">Имя пользователя</label>
+                        <input type="text" id="regUsername" name="username" class="form-control" placeholder="Сказочник">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="text" id="regEmail" name="email" class="form-control" placeholder="example@mail.ru">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Пароль</label>
+                        <input type="password" id="regPassword" name="password" class="form-control" placeholder="Минимум 6 символов">
+                    </div>
+                    <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    
+</body>
+</html>

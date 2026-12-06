@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ PageTitle }} — Страшные Сказки</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <a href="/"><img src="/images/logo.png" alt="Страшные Сказки"></a>
+        </div>
+        <nav class="header-nav">
+            <a href="/auth.html">Вход</a>
+            <span class="divider">|</span>
+            <a href="/cards">Поиск</a>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="/">Главная</a></li>
+                <li><a href="/cards" class="active">Карточки</a></li>
+                <li><a href="/rules.html">Правила</a></li>
+                <li><a href="/about.html">Об игре</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <h1 class="page-title">{{ PageTitle }}</h1>
+
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="ajaxSearch" class="search-input" placeholder="Поиск по названию или описанию..." maxlength="30">
+                </div>
+            </div>
+
+            <div id="grouped-view">
+                <h2 class="group-title">Игровые карты</h2>
+                <div class="cards-grid">
+                    {{#each games}}
+                    <div class="card-item" onclick="openModal(this)" data-name="{{ Name }}" data-image="/{{ ImageUrl }}" data-points="{{ Points }}">
+                        <img src="/{{ ImageUrl }}" alt="{{ Name }}">
+                        <h3 class="card-name">{{ Name }}</h3>
+                        <div class="card-description-data" style="display:none;">{{ Description }}</div>
+                    </div>
+                    {{/each}}
+                </div>
+
+                <h2 class="group-title">Сюжетные карты</h2>
+                <div class="cards-grid">
+                    {{#each plots}}
+                    <div class="card-item" onclick="openModal(this)" data-name="{{ Name }}" data-image="/{{ ImageUrl }}" data-points="{{ Points }}">
+                        <img src="/{{ ImageUrl }}" alt="{{ Name }}">
+                        <h3 class="card-name">{{ Name }}</h3>
+                        <div class="card-description-data" style="display:none;">{{ Description }}</div>
+                    </div>
+                    {{/each}}
+                </div>
+
+                <h2 class="group-title">Рубашки карт</h2>
+                <div class="cards-grid">
+                    {{#each backs}}
+                    <div class="card-item" onclick="openModal(this)" data-name="{{ Name }}" data-image="/{{ ImageUrl }}" data-points="{{ Points }}">
+                        <img src="/{{ ImageUrl }}" alt="{{ Name }}">
+                        <h3 class="card-name">{{ Name }}</h3>
+                        <div class="card-description-data" style="display:none;">{{ Description }}</div>
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+
+            <div class="cards-grid" id="search-results" style="display: none;"></div>
+        </main>
+    </div>
+
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Карта">
+                <div class="modal-info">
+                    <h2 id="modalName"></h2>
+                    <p class="modal-points">Победные очки: <span id="modalPoints"></span></p>
+                    <div id="modalDescription" class="modal-description"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(element) {
+            document.getElementById('modalName').textContent = element.getAttribute('data-name');
+            document.getElementById('modalImage').src = element.getAttribute('data-image');
+            document.getElementById('modalPoints').textContent = element.getAttribute('data-points');
+
+            const descHtml = element.querySelector('.card-description-data').innerHTML;
+            document.getElementById('modalDescription').innerHTML = descHtml || '<p>Описание пока отсутствует.</p>';
+
+            document.getElementById('cardModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('cardModal').style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            const modal = document.getElementById('cardModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        const searchInput = document.getElementById('ajaxSearch');
+        const groupedView = document.getElementById('grouped-view');
+        const searchResults = document.getElementById('search-results');
+        let searchTimeout;
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.trim();
+
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                if (query === '') {
+                    groupedView.style.display = 'block';
+                    searchResults.style.display = 'none';
+                    searchResults.innerHTML = '';
+                    return;
+                }
+
+                fetch(`/api/search?q=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(cards => {
+                        groupedView.style.display = 'none';
+                        searchResults.style.display = 'grid';
+                        searchResults.innerHTML = '';
+
+                        if (cards.length === 0) {
+                            searchResults.innerHTML = '<p style="color:white; grid-column: 1/-1;">Ничего не найдено</p>';
+                            return;
+                        }
+
+                        cards.forEach(card => {
+                            const cardDiv = document.createElement('div');
+                            cardDiv.className = 'card-item';
+                            cardDiv.setAttribute('onclick', 'openModal(this)');
+                            cardDiv.setAttribute('data-name', card.name);
+                            cardDiv.setAttribute('data-image', `/${card.imageUrl}`);
+                            cardDiv.setAttribute('data-points', card.points);
+
+                            cardDiv.innerHTML = `
+                                    <img src="/${card.imageUrl}" alt="${card.name}">
+                                    <h3 class="card-name">${card.name}</h3>
+                                    <div class="card-description-data" style="display:none;">${card.description || ''}</div>
+                                `;
+                            searchResults.appendChild(cardDiv);
+                        });
+                    })
+                    .catch(err => console.error('Ошибка AJAX:', err));
+            }, 300);
+        });
+    </script>
+</body>
+</html>

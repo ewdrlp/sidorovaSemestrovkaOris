@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила — Страшные Сказки</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <a href="/">
+                <img src="/images/logo.png" alt="Страшные Сказки" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            </a>
+            <span class="logo-placeholder" style="display:none;">Страшные Сказки</span>
+        </div>
+
+        <nav class="header-nav">
+            <a href="/auth.html">Вход</a>
+            <span class="divider">|</span>
+            <a href="/cards">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Поиск
+            </a>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="/">Главная</a></li>
+                <li><a href="/cards">Карточки</a></li>
+                <li><a href="/rules.html" class="active">Правила</a></li>
+                <li><a href="/about.html">Об игре</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <h1 class="page-title">Правила игры</h1>
+
+            <div class="rules-wrapper">
+                <section class="rule-block">
+                    <h2>Подготовка к игре</h2>
+                    <ol>
+                        <li>Аккуратно выдавите жетоны из картонных листов.</li>
+                        <li>Отделите сюжетные карты (с рубашкой «А» и «Б») от игровых.</li>
+                        <li>Перемешайте стопки «А» и «Б» по отдельности. Возьмите по одной случайной карте из каждой стопки и положите в центр стола. Карта «А» определит доступные предметы, а «Б» — их ценность в конце игры.</li>
+                        <li>Найдите карту «Ночь» и выложите её лицом вверх в центре.</li>
+                        <li>Перемешайте остальные игровые карты и раздайте каждому по 3 карты. Остальные положите колодой рядом.</li>
+                        <li>Разложите жетоны предметов по типам. Рядом сложите жетоны победных очков (ПО).</li>
+                    </ol>
+                </section>
+
+                <section class="rule-block">
+                    <h2>Ход игры</h2>
+                    <p>Первым ходит игрок, который последним читал сказку. Ход передаётся по часовой стрелке и состоит из трёх фаз:</p>
+                    <div class="phases-grid">
+                        <div class="phase-card">
+                            <h4>1. Взять карту</h4>
+                            <p>Возьмите верхнюю карту из колоды на руку (обязательно). Если колода пуста — см. «Конец игры».</p>
+                        </div>
+                        <div class="phase-card">
+                            <h4>2. Разыграть предмет</h4>
+                            <p>По желанию верните один предмет в запас и примените эффект с карты «А». <em>Важно:</em> предмет, полученный в фазе 3, нельзя разыграть сразу.</p>
+                        </div>
+                        <div class="phase-card">
+                            <h4>3. Разыграть карту</h4>
+                            <p>Выберите 1 карту с руки и разыграйте её (обязательно). Примените все эффекты, указанные на ней, насколько это возможно.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rule-block">
+                    <h2>Как читать карты</h2>
+                    <div class="anatomy-layout">
+                        <div class="anatomy-image">
+                            <img src="/images/cards/волшебник.jpg" alt="Пример карты">
+                        </div>
+                        <div class="anatomy-text">
+                            <ul>
+                                <li><strong>Победные очки (ПО):</strong> В левом верхнем углу указано, сколько очков вы получите за разыгрывание карты.</li>
+                                <li><strong>Название:</strong> Полное имя карты (Ведьма, Дракон и т.д.).</li>
+                                <li><strong>Тип карты:</strong> Мужчина, Женщина, Злодей, Место или Событие.</li>
+                                <li><strong>Текст:</strong> Подробное описание эффекта. Если карта противоречит правилам, <em>верьте карте</em>.</li>
+                                <li><strong>Место:</strong> Символ, показывающий, куда положить карту (в сброс, перед собой или в общую зону).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rule-block">
+                    <h2>Справочник символов</h2>
+                    <div class="symbols-grid">
+                        <div class="symbol-item"><img src="/images/rules/vzyat.png" alt="Взять" class="symbol-img"><div class="symbol-desc">Взять</div></div>
+                        <div class="symbol-item"><img src="/images/rules/vse_igroki.png" alt="Все игроки" class="symbol-img"><div class="symbol-desc">Все игроки</div></div>
+                        <div class="symbol-item"><img src="/images/rules/den.png" alt="День" class="symbol-img"><div class="symbol-desc">День</div></div>
+                        <div class="symbol-item"><img src="/images/rules/esli_to.png" alt="Если...то" class="symbol-img"><div class="symbol-desc">Если...то</div></div>
+                        <div class="symbol-item"><img src="/images/rules/ili.png" alt="Или" class="symbol-img"><div class="symbol-desc">И / Или</div></div>
+                        <div class="symbol-item"><img src="/images/rules/karta.png" alt="Карта" class="symbol-img"><div class="symbol-desc">Карта</div></div>
+                        <div class="symbol-item"><img src="/images/rules/nemedlenno.png" alt="Немедленно" class="symbol-img"><div class="symbol-desc">Немедленно</div></div>
+                        <div class="symbol-item"><img src="/images/rules/noch.png" alt="Ночь" class="symbol-img"><div class="symbol-desc">Ночь</div></div>
+                        <div class="symbol-item"><img src="/images/rules/pobednye_ochki.png" alt="ПО" class="symbol-img"><div class="symbol-desc">Победные очки</div></div>
+                        <div class="symbol-item"><img src="/images/rules/postoyanny_effekt.png" alt="Эффект" class="symbol-img"><div class="symbol-desc">Постоянный эффект</div></div>
+                        <div class="symbol-item"><img src="/images/rules/predmet.png" alt="Предмет" class="symbol-img"><div class="symbol-desc">Предмет</div></div>
+                        <div class="symbol-item"><img src="/images/rules/sbrosit.png" alt="Сбросить" class="symbol-img"><div class="symbol-desc">Сбросить</div></div>
+                    </div>
+                </section>
+
+                <section class="rule-block">
+                    <h2>Особенности и конец игры</h2>
+                    <h3>Спорные ситуации</h3>
+                    <ul>
+                        <li>Карты <strong>«Дракон»</strong>, <strong>«Огр»</strong> и <strong>«Принцесса»</strong> могут брать/сбрасывать карты из общей зоны и выложенные перед игроками.</li>
+                        <li><strong>«Тёмный владыка»</strong> не считается разыгранным при подсчёте очков у злодеев.</li>
+                    </ul>
+                    <h3>Конец игры</h3>
+                    <p>Игра заканчивается, когда колода пуста, и один из игроков начинает ход без карт на руке. Побеждает набравший больше всех очков.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

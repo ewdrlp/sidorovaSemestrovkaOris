@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ PageTitle }} — Страшные Сказки</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- ПОДКЛЮЧАЕМ WYSIWYG РЕДАКТОР (Quill) -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .admin-form {
+            background: rgba(26, 26, 26, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+            .form-row .form-group {
+                flex: 1;
+            }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(26, 26, 26, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+            .admin-table th, .admin-table td {
+                padding: 15px;
+                text-align: left;
+                border-bottom: 1px solid #444;
+                color: white;
+            }
+
+            .admin-table th {
+                background-color: #3b005e;
+                font-family: var(--font-heading);
+            }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+            .btn-delete:hover {
+                background: #ff4747;
+            }
+
+        #editor-container {
+            height: 150px;
+            background: white;
+            color: black;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <a href="/"><img src="/images/logo.png" alt="Страшные Сказки"></a>
+        </div>
+        <nav class="header-nav">
+            <a href="/cards">На сайт</a>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <h1 class="page-title">Управление картами</h1>
+
+        <div class="admin-form">
+            <h2>Добавить новую карту</h2>
+            <form action="/admin/add" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Название (только буквы)</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Тип карты</label>
+                        <select name="type" class="form-control">
+                            <option value="Игровая">Игровая</option>
+                            <option value="Сюжетная">Сюжетная</option>
+                            <option value="Рубашка">Рубашка</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Победные очки</label>
+                        <input type="number" name="points" class="form-control" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Путь к картинке (например, images/cards/ведьма.jpg)</label>
+                    <input type="text" name="img" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Описание (WYSIWYG)</label>
+                    <div id="editor-container"></div>
+                    <input type="hidden" name="description" id="description-hidden">
+                </div>
+
+                <button type="submit" class="btn-submit" onclick="saveDescription()">Сохранить карту</button>
+            </form>
+        </div>
+
+        <h2>Список карт</h2>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Тип</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each cards}}
+                <tr>
+                    <td>{{ Id }}</td>
+                    <td>{{ Name }}</td>
+                    <td>{{ CardType }}</td>
+                    <td><a href="/admin/delete?id={{ Id }}" class="btn-delete" onclick="return confirm('Удалить карту?')">Удалить</a></td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script>
+        var quill = new Quill('#editor-container', {
+            theme: 'snow',
+            placeholder: 'Введите описание карты...'
+        });
+
+        function saveDescription() {
+            var html = quill.root.innerHTML;
+            document.getElementById('description-hidden').value = html;
+        }
+    </script>
+</body>
+</html>
